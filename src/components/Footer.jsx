@@ -94,7 +94,7 @@ export default function Footer() {
 
           {/* Copyright Info */}
           <div className="text-sm text-gray-500 font-sans font-medium">
-            &copy; {new Date().getFullYear()} Vivek Nagare &mdash; Built with React &amp; Tailwind
+            &copy; {new Date().getFullYear()} Vivek Nagare
           </div>
 
           {/* Social Links Panel */}

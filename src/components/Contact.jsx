@@ -211,7 +211,7 @@ export default function Contact() {
               </div>
               <div>
                 <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">LinkedIn</p>
-                <p className="text-sm font-bold text-gray-800">Vivek-Nagare</p>
+                <p className="text-sm font-bold text-gray-800">vivek-nagare-b44b66301</p>
               </div>
             </motion.a>
 

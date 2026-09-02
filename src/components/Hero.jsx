@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Mail, MapPin, Terminal } from 'lucide-react';
+import { ArrowRight, Mail, MapPin } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import profileImg from '../assets/profile.jpg';
 

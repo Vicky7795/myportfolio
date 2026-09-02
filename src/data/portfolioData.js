@@ -1,58 +1,58 @@
 export const personalInfo = {
   name: "Vivek Nagare",
-  title: "Full Stack Web Developer",
+  title: "Software Developer & Full Stack Web Developer",
   location: "Belagavi, Karnataka",
   phone: "+91 7795394569",
   email: "nagarevivek206@gmail.com",
-  linkedin: "https://linkedin.com/in/Vivek-Nagare",
+  linkedin: "https://www.linkedin.com/in/vivek-nagare-b44b66301",
   github: "https://github.com/Vicky7795",
   instagram: "https://www.instagram.com/vicky_nagare_/",
   resumeUrl: "/resume.pdf",
-  intro: "Motivated Frontend and Backend Developer skilled in Java, HTML, CSS, JavaScript, React, Node.js, and databases — building real-world full stack and AI-integrated applications.",
-  bio: "I am a final-year Computer Science & Engineering undergraduate at Hirasugar Institute of Technology with a CGPA of 8.5. I am deeply passionate about full stack development, creating AI-integrated web applications, and resolving real-world problems through robust technology architectures. In my workflow, I leverage advanced AI-augmented development tools (including Antigravity) to write clean, optimized code and accelerate project delivery.",
-  currentRoleHighlight: "Completed a Full Stack Development internship at VRIF (using React, Node.js, Express.js, and MongoDB) alongside hands-on software development at Workflow Software Solutions."
+  intro: "Computer Science Engineering graduate with hands-on experience in full-stack web development using Java, Python, JavaScript, React.js, Node.js, MongoDB and MySQL. Strong foundation in software development, responsive web development, and problem-solving.",
+  bio: "Computer Science Engineering graduate with hands-on experience in full-stack web development using Java, Python, JavaScript, React.js, Node.js, MongoDB and MySQL. Strong foundation in software development, responsive web development, and problem-solving. Seeking an entry-level Software Developer role to apply technical skills and contribute to real-world software solutions.",
+  currentRoleHighlight: "Completed Software Development internships at Visvesvaraya Research and Innovation Foundation (VRIF) and Workflow Software Solutions."
 };
 
 export const skillsData = {
-  languages: ["C", "HTML", "CSS", "JavaScript", "Java", "Python", "Node.js", "Express.js"],
+  languages: ["C++", "HTML", "CSS", "Java", "SpringBoot", "JavaScript", "Python", "React", "Node.js", "MySQL", "MongoDB"],
   databases: ["MySQL", "MongoDB"],
-  tools: ["VS Code", "Git", "GitHub", "Android Studio", "Antigravity", "Vercel", "Postman", "Render"],
-  aiBadge: "AI-Augmented Development",
-  softSkills: ["Communication", "Teamwork", "Problem Solving", "Analytical Thinking", "Team Collaboration", "Time & Task Management"]
+  tools: ["VS Code", "Git", "GitHub", "Android Studio", "Antigravity", "AI Tools", "Vercel", "Postman", "Render", "Socket.IO"],
+  aiBadge: "AI Tools & Smart Systems",
+  softSkills: ["Good communication", "Teamwork", "Problem solving", "Analytical thinking", "Time and task management"]
 };
 
 export const projectsData = [
   {
     id: "ai-grievance",
     title: "AI Public Grievance Redressal System",
-    tech: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"],
-    description: "A flagship full-stack web application enabling citizens to submit, categorize, and track public grievances online. Integrates AI-based text classification to automatically categorize incoming complaints and route them to the relevant municipal department, optimizing administrative efficiency.",
+    tech: ["React", "Node.js", "Python", "Express.js", "JavaScript", "MongoDB"],
+    description: "Developed a web application for citizens to submit complaints and track their status online. Automatically categorized complaints and routed them to the appropriate department for action with citizen/officer dashboards, authentication, and real-time location detection.",
     featured: true,
     demoUrl: "https://ai-public-grievance-portal.onrender.com",
     githubUrl: "https://github.com/Vicky7795"
   },
   {
+    id: "smart-parking",
+    title: "AI-Based Smart Parking System",
+    tech: ["React", "Java", "YOLOv8", "Spring Boot", "MongoDB"],
+    description: "Developed an AI-based parking management system that automatically identifies available and occupied parking spaces and continuously monitors their status in real time. Implemented slot occupancy tracking and live availability management.",
+    demoUrl: "#",
+    githubUrl: "https://github.com/Vicky7795"
+  },
+  {
     id: "deals-on-wheels",
     title: "Deals on Wheels",
-    tech: ["HTML", "CSS", "JavaScript", "Java", "MySQL"],
-    description: "A full-stack web application that lets users explore, manage, and access vehicle-related deals and services online. It simplifies active promotion browsing, vehicle information management, and request booking through a responsive web portal.",
-    demoUrl: "#",
+    tech: ["HTML", "CSS", "React", "JavaScript", "Java", "MySQL"],
+    description: "Developed a web application for browsing and managing vehicle-related deals and services. Implemented features to explore vehicle information and manage available deals through a user-friendly platform.",
+    demoUrl: "https://deals-on-wheels-6b3k.onrender.com",
     githubUrl: "https://github.com/Vicky7795"
   },
   {
     id: "inventory-management",
     title: "Inventory Management System",
-    tech: ["HTML", "CSS", "JavaScript", "Java", "MySQL"],
-    description: "A web-based system designed to efficiently manage and track stock movements. It reduces manual error rates and eliminates redundant bookkeeping by providing real-time data on item quantities, restock thresholds, and overall warehouse availability.",
-    demoUrl: "#",
-    githubUrl: "https://github.com/Vicky7795"
-  },
-  {
-    id: "smart-parking",
-    title: "AI-Based Smart Parking System",
-    tech: ["XML", "Kotlin", "Flask", "Python", "MongoDB"],
-    description: "An intelligent parking system using AI principles to detect, monitor, and report vacant spaces in real time. It serves drivers with live availability updates to reduce search traffic congestion.",
-    demoUrl: "#",
+    tech: ["HTML", "CSS", "React", "Python", "Flask", "MySQL"],
+    description: "Developed a web-based inventory management system for tracking product information, stock levels, and availability. Implemented features to improve inventory tracking and reduce manual data management.",
+    demoUrl: "https://stocksense-frontend-exms.onrender.com",
     githubUrl: "https://github.com/Vicky7795"
   }
 ];
@@ -61,14 +61,12 @@ export const experienceData = [
   {
     id: "exp-vrif",
     role: "Software Development Intern",
-    company: "Visvesvaraya Research and Innovation Foundation (VRIF)",
+    company: "Visvesvaraya Research and Innovation Foundation",
     location: "Belagavi, Karnataka",
     period: "Feb 2026 – May 2026",
     bullets: [
-      "Learned and applied Full Stack Development workflows using HTML, CSS, JavaScript, React, Node.js, Express.js, and MongoDB.",
-      "Developed responsive, mobile-first user interfaces using HTML, CSS, and modern UI practices.",
-      "Implemented and maintained server-side backend logic using Java.",
-      "Conducted database schema design, executed optimized queries, and organized structured data tables."
+      "Developed an AI-based Public Grievance Redressal System using React, Node.js, Express.js, Python, MongoDB, and JavaScript for multilingual complaint submission, tracking, and management.",
+      "Implemented AI-based complaint classification and department routing, with citizen/officer dashboards, authentication, real-time location detection, and complaint status tracking."
     ]
   },
   {
@@ -78,9 +76,8 @@ export const experienceData = [
     location: "Sankeshwar, Karnataka",
     period: "Mar 2023 – Aug 2023",
     bullets: [
-      "Gained practical, hands-on experience in web development workflows and software engineering practices.",
-      "Worked with HTML, CSS, Java, and MySQL to design, maintain, and debug web-based applications.",
-      "Contributed to database query optimizations and frontend layouts for the 'Deals on Wheels' portal."
+      "Developed web-based applications using HTML, CSS, React, JavaScript, Java, JSP/Servlets, and MySQL, including frontend components and database functionality. Contributed to the development of Deals on Wheels, a vehicle-related web application.",
+      "Applied software development practices including debugging, testing, and database management."
     ]
   }
 ];
@@ -88,31 +85,37 @@ export const experienceData = [
 export const educationData = [
   {
     id: "edu-be",
-    institution: "Hirasugar Institute of Technology",
-    location: "Nidasoshi, Belagavi, Karnataka",
-    degree: "B.E. in Computer Science and Engineering",
-    score: "CGPA 8.5",
+    institution: "Hirasugar Institute of Technology Nidasoshi",
+    location: "Nidasoshi, Belagavi",
+    degree: "Bachelor of Engineering in Computer Science and Engineering",
+    score: "CGPA : 8.5",
     period: "Nov 2023 – May 2026"
   },
   {
     id: "edu-diploma",
-    institution: "SNJPNMS Trust Polytechnic",
-    location: "Nidasoshi, Belagavi, Karnataka",
+    institution: "SNJPNMS Trust Polytechnic Nidasoshi",
+    location: "Nidasoshi, Belagavi",
     degree: "Diploma in Computer Science and Engineering",
-    score: "CGPA 9.21",
-    period: "Aug 2020 – Aug 2023"
+    score: "CGPA : 9.21",
+    period: "Aug 2021 – Aug 2023"
   },
   {
     id: "edu-sslc",
-    institution: "SD High School",
-    location: "Sankeshwar, Belagavi, Karnataka",
-    degree: "SSLC (10th Grade)",
-    score: "Percentage: 70.4%",
+    institution: "SD High School Sankeshwar",
+    location: "Sankeshwar, Belagavi",
+    degree: "SSLC",
+    score: "Percentage : 70.4%",
     period: "June 2019 – July 2020"
   }
 ];
 
 export const certificationsData = [
+  {
+    id: "cert-kscst",
+    title: "AI-Based Smart Parking System – State-Level Project Competition",
+    issuer: "KSCST (Karnataka State Council for Science & Technology)",
+    type: "State-Level Competition"
+  },
   {
     id: "cert-citi",
     title: "Technology Software Development Job Simulation",
@@ -121,19 +124,13 @@ export const certificationsData = [
   },
   {
     id: "cert-genai",
-    title: "Introduction to Generative AI Studio",
-    issuer: "Simplilearn (Powered by Google Cloud)",
-    type: "AI Badge"
-  },
-  {
-    id: "cert-goldman",
-    title: "Operations Job Simulation",
-    issuer: "Goldman Sachs",
-    type: "Job Simulation"
+    title: "Generative AI Studio (Powered by Google Cloud)",
+    issuer: "Simplilearn",
+    type: "Certification"
   },
   {
     id: "cert-ibm",
-    title: "AI Literacy, Enterprise Design Thinking Practitioner",
+    title: "AI Literacy & Enterprise Design Thinking Practitioner",
     issuer: "IBM SkillBuild",
     type: "Professional Badge"
   },
@@ -142,17 +139,5 @@ export const certificationsData = [
     title: "GenAI Data Analytics Job Simulation",
     issuer: "TATA",
     type: "Job Simulation"
-  },
-  {
-    id: "cert-ey",
-    title: "Virtual Job Simulation",
-    issuer: "EY",
-    type: "Job Simulation"
-  },
-  {
-    id: "cert-vtech",
-    title: "Internship Training Offer Letter",
-    issuer: "Vtech Integrated Solution",
-    type: "Internship Certification"
   }
 ];

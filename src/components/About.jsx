@@ -27,13 +27,13 @@ function CountUp({ value, duration = 1.2, decimal = false }) {
 export default function About() {
   const timelineEntries = [
     {
-      period: "2020 - 2023",
+      period: "2021 - 2023",
       title: "Diploma in CSE",
       institution: "SNJPNMS Trust Polytechnic"
     },
     {
       period: "2023",
-      title: "First Internship",
+      title: "Software Development Intern",
       institution: "Workflow Software Solutions"
     },
     {
@@ -43,7 +43,7 @@ export default function About() {
     },
     {
       period: "2026",
-      title: "Full Stack Internship",
+      title: "Software Development Intern",
       institution: "VRIF, Belagavi"
     }
   ];
