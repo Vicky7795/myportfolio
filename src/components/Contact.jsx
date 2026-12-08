@@ -51,6 +51,7 @@ export default function Contact() {
 
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null); // 'success' or 'error'
+  const [statusMessage, setStatusMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -85,34 +86,70 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (validate()) {
-      setIsSubmitting(true);
-      
-      // Simulate network request duration
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setIsSubmitted(true);
-        setStatus('success');
-        
-        console.log('--- Form Submission Success ---');
-        console.log('Name:', formData.name);
-        console.log('Email:', formData.email);
-        console.log('Message:', formData.message);
-        console.log('--------------------------------');
-        
-        setFormData({ name: '', email: '', message: '' });
-        
-        // Reset success state after 3.5s
-        setTimeout(() => {
-          setIsSubmitted(false);
-          setStatus(null);
-        }, 3500);
-      }, 1500);
-    } else {
+    if (!validate()) {
       setStatus('error');
       setTimeout(() => setStatus(null), 5000);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setStatus(null);
+    setStatusMessage('');
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `Portfolio message from ${formData.name}`,
+          _replyto: formData.email,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      const data = await response.json();
+      const delivered = response.ok && (data.success === true || data.success === 'true');
+
+      if (!delivered) {
+        const serverMessage = data.message || 'Could not send the message.';
+        const needsActivation = /activat/i.test(serverMessage);
+        setStatusMessage(
+          needsActivation
+            ? `Open ${personalInfo.email}, find the email from FormSubmit, and click Activate Form. After that, every message sent here arrives in that inbox.`
+            : 'The message could not be sent. Please try again, or email Vivek directly.'
+        );
+        setStatus('error');
+        return;
+      }
+
+      setIsSubmitted(true);
+      setStatus('success');
+      setStatusMessage('Message sent. It will arrive in Vivek’s Gmail inbox.');
+      setFormData({ name: '', email: '', message: '' });
+
+      setTimeout(() => {
+        setIsSubmitted(false);
+        setStatus(null);
+        setStatusMessage('');
+      }, 5000);
+    } catch {
+      setStatus('error');
+      setStatusMessage('The message could not be sent. Please try again, or email Vivek directly.');
+      setTimeout(() => {
+        setStatus(null);
+        setStatusMessage('');
+      }, 5000);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -259,7 +296,7 @@ export default function Contact() {
                     className="flex items-center gap-2 p-4 text-sm text-green-700 bg-green-50 border border-green-200 rounded-md overflow-hidden"
                   >
                     <CheckCircle2 size={18} className="shrink-0 text-green-500" />
-                    <span>Success! Your message has been logged to the console.</span>
+                    <span>{statusMessage}</span>
                   </motion.div>
                 )}
 
@@ -271,7 +308,9 @@ export default function Contact() {
                     className="flex items-center gap-2 p-4 text-sm text-red-700 bg-red-50 border border-red-200 rounded-md overflow-hidden"
                   >
                     <AlertCircle size={18} className="shrink-0 text-red-500" />
-                    <span>Submission failed. Please check form validation errors below.</span>
+                    <span>
+                      {statusMessage || 'Please fix the highlighted fields and try again.'}
+                    </span>
                   </motion.div>
                 )}
               </AnimatePresence>

@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { personalInfo } from '../data/portfolioData';
 
-export default function Navbar() {
+export default function Navbar({ onOpenResume }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [scrolled, setScrolled] = useState(false);
@@ -61,7 +60,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+    <nav className={`sticky top-0 z-50 w-full transition-all duration-300 print:hidden ${
       scrolled 
         ? 'bg-white border-b border-gray-200 shadow-sm' 
         : 'bg-white md:bg-transparent border-b border-transparent shadow-none'
@@ -100,14 +99,14 @@ export default function Navbar() {
                 )}
               </button>
             ))}
-            <a
-              href={personalInfo.resumeUrl}
-              download
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-brand-primary hover:bg-brand-primary-dark transition-colors rounded-md shadow-xs"
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-brand-primary hover:bg-brand-primary-dark transition-colors rounded-md shadow-xs cursor-pointer"
             >
               <Download size={14} />
               Resume
-            </a>
+            </button>
           </div>
 
           {/* Mobile menu button */}
@@ -148,15 +147,17 @@ export default function Navbar() {
                   {item.label}
                 </button>
               ))}
-              <a
-                href={personalInfo.resumeUrl}
-                download
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center gap-2 w-full px-3 py-2 mt-2 text-base font-semibold text-white bg-brand-primary hover:bg-brand-primary-dark transition-colors rounded-md text-center"
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenResume?.();
+                }}
+                className="flex items-center justify-center gap-2 w-full px-3 py-2 mt-2 text-base font-semibold text-white bg-brand-primary hover:bg-brand-primary-dark transition-colors rounded-md text-center cursor-pointer"
               >
                 <Download size={16} />
                 Download Resume
-              </a>
+              </button>
             </div>
           </motion.div>
         )}

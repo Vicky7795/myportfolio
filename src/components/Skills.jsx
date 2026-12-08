@@ -1,9 +1,38 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, Terminal, Shield, Hammer, Database, Sparkles } from 'lucide-react';
+import { Cpu, Terminal, Shield, Hammer, Database, Sparkles, CheckCircle2 } from 'lucide-react';
 import { skillsData } from '../data/portfolioData';
 
 export default function Skills() {
+  const skillCategories = [
+    {
+      title: "Languages & Frameworks",
+      Icon: Terminal,
+      items: skillsData.languages,
+    },
+    {
+      title: "Testing & QA",
+      Icon: CheckCircle2,
+      items: skillsData.testing,
+    },
+    {
+      title: "Databases",
+      Icon: Database,
+      items: skillsData.databases,
+    },
+    {
+      title: "Tools & Platforms",
+      Icon: Hammer,
+      items: skillsData.tools,
+      badge: skillsData.aiBadge,
+    },
+    {
+      title: "Soft Skills",
+      Icon: Shield,
+      items: skillsData.softSkills,
+    },
+  ];
+
   // Stagger configurations for child elements (pills)
   const listVariants = {
     hidden: { opacity: 0 },
@@ -73,176 +102,67 @@ export default function Skills() {
         </div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          
-          {/* Languages & Frameworks Group */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            whileHover="hover"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={cardVariants}
-            style={{ transformStyle: "preserve-3d", perspective: 1000 }}
-            className="p-6 bg-white border border-gray-200 rounded-lg shadow-xs flex flex-col justify-between transition-colors"
-          >
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2.5 bg-brand-primary-bg text-brand-primary rounded-md border border-brand-primary-light">
-                  <Terminal size={20} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {skillCategories.map(({ title, Icon, items, badge }) => (
+            <motion.div
+              key={title}
+              initial="hidden"
+              whileInView="visible"
+              whileHover="hover"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={cardVariants}
+              style={{ transformStyle: "preserve-3d", perspective: 1000 }}
+              className="p-6 bg-white border border-gray-200 rounded-lg shadow-xs flex flex-col justify-between transition-colors"
+            >
+              <div>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="p-2.5 bg-brand-primary-bg text-brand-primary rounded-md border border-brand-primary-light">
+                    <Icon size={20} />
+                  </div>
+                  <h3 className="text-lg font-bold text-gray-900 font-sans">
+                    {title}
+                  </h3>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 font-sans">
-                  Languages & Frameworks
-                </h3>
-              </div>
-              <motion.div 
-                variants={listVariants}
-                className="flex flex-wrap gap-2"
-              >
-                {skillsData.languages.map((skill, index) => (
-                  <motion.span 
-                    key={index} 
+
+                {badge && (
+                  <motion.div
                     variants={pillVariants}
-                    whileHover={{ scale: 1.05, borderColor: "rgba(79, 70, 229, 0.4)", boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}
-                    whileTap={{ scale: 0.98 }}
-                    className="px-2.5 py-1 text-xs font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-md cursor-default select-none"
+                    animate={{ scale: [1, 1.03, 1] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                    className="mb-4 inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 rounded-sm cursor-default"
                   >
-                    {skill}
-                  </motion.span>
-                ))}
-              </motion.div>
-            </div>
-          </motion.div>
+                    <Sparkles size={12} className="text-purple-600" />
+                    <span>{badge}</span>
+                  </motion.div>
+                )}
 
-          {/* Databases Group */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            whileHover="hover"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={cardVariants}
-            style={{ transformStyle: "preserve-3d", perspective: 1000 }}
-            className="p-6 bg-white border border-gray-200 rounded-lg shadow-xs flex flex-col justify-between transition-colors"
-          >
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2.5 bg-brand-primary-bg text-brand-primary rounded-md border border-brand-primary-light">
-                  <Database size={20} />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 font-sans">
-                  Databases
-                </h3>
+                <motion.div
+                  variants={listVariants}
+                  className="flex flex-wrap gap-2"
+                >
+                  {items.map((skill) => (
+                    <motion.span
+                      key={skill}
+                      variants={pillVariants}
+                      whileHover={{
+                        scale: 1.05,
+                        borderColor: skill === 'Antigravity' ? 'rgba(168, 85, 247, 0.4)' : 'rgba(79, 70, 229, 0.4)',
+                        boxShadow: "0 2px 6px rgba(0,0,0,0.03)",
+                      }}
+                      whileTap={{ scale: 0.98 }}
+                      className={`px-2.5 py-1 text-xs font-medium rounded-md cursor-default select-none ${
+                        skill === 'Antigravity'
+                          ? 'text-purple-700 bg-purple-50 border border-purple-200 font-semibold'
+                          : 'text-gray-700 bg-gray-50 border border-gray-200'
+                      }`}
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </motion.div>
               </div>
-              <motion.div 
-                variants={listVariants}
-                className="flex flex-wrap gap-2"
-              >
-                {skillsData.databases.map((skill, index) => (
-                  <motion.span 
-                    key={index} 
-                    variants={pillVariants}
-                    whileHover={{ scale: 1.05, borderColor: "rgba(79, 70, 229, 0.4)", boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}
-                    whileTap={{ scale: 0.98 }}
-                    className="px-2.5 py-1 text-xs font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-md cursor-default select-none"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Tools & Platforms Group */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            whileHover="hover"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={cardVariants}
-            style={{ transformStyle: "preserve-3d", perspective: 1000 }}
-            className="p-6 bg-white border border-gray-200 rounded-lg shadow-xs flex flex-col justify-between transition-colors"
-          >
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2.5 bg-brand-primary-bg text-brand-primary rounded-md border border-brand-primary-light">
-                  <Hammer size={20} />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 font-sans">
-                  Tools & Platforms
-                </h3>
-              </div>
-              
-              {/* Featured AI Badge */}
-              <motion.div 
-                variants={pillVariants}
-                animate={{ scale: [1, 1.03, 1] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="mb-4 inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 rounded-sm cursor-default"
-              >
-                <Sparkles size={12} className="text-purple-600" />
-                <span>{skillsData.aiBadge}</span>
-              </motion.div>
-
-              <motion.div 
-                variants={listVariants}
-                className="flex flex-wrap gap-2"
-              >
-                {skillsData.tools.map((skill, index) => (
-                  <motion.span 
-                    key={index} 
-                    variants={pillVariants}
-                    whileHover={{ scale: 1.05, borderColor: skill === 'Antigravity' ? 'rgba(168, 85, 247, 0.4)' : 'rgba(79, 70, 229, 0.4)', boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}
-                    whileTap={{ scale: 0.98 }}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-md cursor-default select-none ${
-                      skill === 'Antigravity' 
-                        ? 'text-purple-700 bg-purple-50 border border-purple-200 font-semibold' 
-                        : 'text-gray-700 bg-gray-50 border border-gray-200'
-                    }`}
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Soft Skills Group */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            whileHover="hover"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={cardVariants}
-            style={{ transformStyle: "preserve-3d", perspective: 1000 }}
-            className="p-6 bg-white border border-gray-200 rounded-lg shadow-xs flex flex-col justify-between transition-colors"
-          >
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2.5 bg-brand-primary-bg text-brand-primary rounded-md border border-brand-primary-light">
-                  <Shield size={20} />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 font-sans">
-                  Soft Skills
-                </h3>
-              </div>
-              <motion.div 
-                variants={listVariants}
-                className="flex flex-wrap gap-2"
-              >
-                {skillsData.softSkills.map((skill, index) => (
-                  <motion.span 
-                    key={index} 
-                    variants={pillVariants}
-                    whileHover={{ scale: 1.05, borderColor: "rgba(79, 70, 229, 0.4)", boxShadow: "0 2px 6px rgba(0,0,0,0.03)" }}
-                    whileTap={{ scale: 0.98 }}
-                    className="px-2.5 py-1 text-xs font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-md cursor-default select-none"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </motion.div>
-            </div>
-          </motion.div>
-
+            </motion.div>
+          ))}
         </div>
 
       </div>

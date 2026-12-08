@@ -15,8 +15,9 @@ export const personalInfo = {
 
 export const skillsData = {
   languages: ["C++", "HTML", "CSS", "Java", "SpringBoot", "JavaScript", "Python", "React", "Node.js", "MySQL", "MongoDB"],
+  testing: ["Manual Testing", "Software Testing", "Test Case Writing", "Functional Testing", "Bug Identification & Reporting"],
   databases: ["MySQL", "MongoDB"],
-  tools: ["VS Code", "Git", "GitHub", "Android Studio", "Antigravity", "AI Tools", "Vercel", "Postman", "Render", "Socket.IO"],
+  tools: ["VS Code", "Git", "GitHub", "Android Studio", "Antigravity", "ChatGPT", "Claude AI", "Codex AI", "Vercel", "Postman", "Render"],
   aiBadge: "AI Tools & Smart Systems",
   softSkills: ["Good communication", "Teamwork", "Problem solving", "Analytical thinking", "Time and task management"]
 };
@@ -34,9 +35,9 @@ export const projectsData = [
   {
     id: "smart-parking",
     title: "AI-Based Smart Parking System",
-    tech: ["React", "Java", "YOLOv8", "Spring Boot", "MongoDB"],
+    tech: ["React", "Java", "JavaScript", "Spring Boot", "MongoDB"],
     description: "Developed an AI-based parking management system that automatically identifies available and occupied parking spaces and continuously monitors their status in real time. Implemented slot occupancy tracking and live availability management.",
-    demoUrl: "#",
+    demoUrl: "https://ai-based-smart-parking-system-fskq.onrender.com/register",
     githubUrl: "https://github.com/Vicky7795"
   },
   {
@@ -89,7 +90,7 @@ export const educationData = [
     location: "Nidasoshi, Belagavi",
     degree: "Bachelor of Engineering in Computer Science and Engineering",
     score: "CGPA : 8.5",
-    period: "Nov 2023 – May 2026"
+    period: "Nov 2023 – July 2026"
   },
   {
     id: "edu-diploma",
