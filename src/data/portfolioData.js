@@ -29,7 +29,7 @@ export const projectsData = [
     tech: ["React", "Node.js", "Python", "Express.js", "JavaScript", "MongoDB"],
     description: "Developed a web application for citizens to submit complaints and track their status online. Automatically categorized complaints and routed them to the appropriate department for action with citizen/officer dashboards, authentication, and real-time location detection.",
     featured: true,
-    demoUrl: "https://ai-public-grievance-portal.onrender.com",
+    demoUrl: "https://public-grievance-redressal-system.onrender.com",
     githubUrl: "https://github.com/Vicky7795"
   },
   {
