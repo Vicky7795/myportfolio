@@ -45,7 +45,7 @@ export const projectsData = [
     title: "Deals on Wheels",
     tech: ["HTML", "CSS", "React", "JavaScript", "Java", "MySQL"],
     description: "Developed a web application for browsing and managing vehicle-related deals and services. Implemented features to explore vehicle information and manage available deals through a user-friendly platform.",
-    demoUrl: "https://deals-on-wheels-6b3k.onrender.com",
+    demoUrl: "https://deals-on-wheels-f5n6.onrender.com",
     githubUrl: "https://github.com/Vicky7795"
   },
   {
